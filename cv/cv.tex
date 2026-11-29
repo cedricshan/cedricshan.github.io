@@ -43,11 +43,6 @@
   [\vspace{-6pt}{\color{accent}\rule{\textwidth}{0.7pt}}]
 \titlespacing*{\section}{0pt}{18pt}{8pt}
 
-\titleformat{\subsection}
-  {\normalsize\bfseries\color{ink}}
-  {}{0pt}{}
-\titlespacing*{\subsection}{0pt}{8pt}{2pt}
-
 % ---------- list defaults ----------
 \setlist[itemize]{
   leftmargin=1.2em,
@@ -63,6 +58,8 @@
   \textit{\color{muted}#2}\hfill\textit{\color{soft}\small #4}%
   \vspace{2pt}%
 }
+\newcommand{\note}[1]{{\small\color{muted}#1}}
+\newcommand{\litem}[2]{\item \parbox[t]{\dimexpr\linewidth-8.6em\relax}{\raggedright #1}\hfill{\small\color{soft}#2}}
 
 \begin{document}
 
@@ -83,79 +80,88 @@
 % ============== EDUCATION ==============
 \section{EDUCATION}
 
-\entry{Duke University}{M.S.\ in Statistical Science}{Aug 2024 -- Dec 2026 (expected)}{Durham, NC, USA}
-\\[3pt]
-\entry{Duke University}{B.S.\ in Interdisciplinary Studies --- Data Science}{Jul 2020 -- Aug 2024}{Durham, NC, USA}
-\\[3pt]
-\entry{Duke Kunshan University}{B.S.\ in Data Science}{Jul 2020 -- Aug 2024}{Kunshan, China}
+\entry{Duke University}{M.S.\ in Statistical Science}{Aug 2024 -- Dec 2026 (expected)}{Durham, NC, USA}\\[1pt]
+\note{Coursework: Theory of Inference, Bayesian Statistical Modeling, Hierarchical Models, Modern Design of Experiments, Introduction to Deep Learning.}
+\\[4pt]
+\entry{Duke University}{B.S.\ in Interdisciplinary Studies --- Data Science (dual degree with DKU)}{Aug 2020 -- Jul 2024}{Durham, NC, USA}
+\\[4pt]
+\entry{Duke Kunshan University}{B.S.\ in Data Science}{Aug 2020 -- Jul 2024}{Kunshan, China}\\[1pt]
+\note{Signature Work: Statistical Method for Soccer Match Prediction Based on Historical Data of the English Premier League and Model Improvement.}\\[1pt]
+\note{Coursework: Statistical Learning and Inference, Statistical Machine Learning, Real Analysis, Advanced Linear Algebra, Algorithms and Databases, Computer Architecture.}
 
 % ============== RESEARCH INTERESTS ==============
 \section{RESEARCH INTERESTS}
 \noindent\color{muted}
-Post-training and evaluation of large language and vision-language models (SFT, distillation, GRPO); self-evolving reinforcement learning for LLM agents; efficient models for edge devices; AI for accessibility; statistical modeling and causal machine learning.
+Post-training of large language and vision-language models (supervised fine-tuning, distillation, reinforcement learning); diffusion models; model efficiency, including efficient models for edge devices; self-evolving LLM agents; AI for accessibility; statistical modeling and causal machine learning.
 
 % ============== PUBLICATIONS ==============
-\section{PUBLICATIONS}
+\section{PUBLICATIONS AND MANUSCRIPTS}
 
-\noindent
-Z.~Ma$^{*}$, \textbf{\color{ink}Yuan Shan}$^{*}$, J.~Zhao, N.~Xu, L.~Wang.
-\textit{``MEOW: End-to-End Outline Writing for Automatic Academic Survey.''}
-\textbf{IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2026.}
-\;\href{https://ieeexplore.ieee.org/document/11462654}{[IEEE Xplore]}\;
-\href{https://arxiv.org/abs/2509.19370}{[arXiv]}\;
-\href{https://github.com/cedricshan/Survey-Outline-Evaluation-Benckmark}{[Code \& Benchmark]}
-\hfill {\small\color{soft}\textit{$^{*}$ Equal contribution.}}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2em, itemsep=8pt, topsep=2pt, parsep=0pt]
+  \item Z.~Ma$^{*}$, \textbf{\color{ink}Yuan Shan}$^{*}$, J.~Zhao, N.~Xu, L.~Wang.
+  \textit{``MEOW: End-to-End Outline Writing for Automatic Academic Survey.''}
+  \textbf{IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2026.}
+  \;\href{https://ieeexplore.ieee.org/document/11462654}{[IEEE Xplore]}\;
+  \href{https://arxiv.org/abs/2509.19370}{[arXiv]}\;
+  \href{https://github.com/cedricshan/Survey-Outline-Evaluation-Benckmark}{[Code \& Benchmark]}\;
+  {\small\color{soft}\textit{($^{*}$equal contribution)}}\\[3pt]
+  {\small\color{muted}
+  Reformulates survey outline writing as an end-to-end task that maps paper metadata to a hierarchical outline. Curates a dataset distilled from 2.82M arXiv, 252k bioRxiv, and 72k medRxiv records, with Chain-of-Thought reasoning chains generated via DeepSeek-R1. Trains an 8B reasoning model (Qwen3-8B) in two stages: SFT cold-start followed by GRPO with a Tree-Edit-Distance structural reward and a format-compliance reward. Establishes an LLM-as-a-Judge benchmark covering five criteria (Structure Locate / Detail, Content Exclusion / Depth, Pragmatics Concise) plus a structural-distance metric. \textbf{Meow-8B-SFT-GRPO} surpasses SurveyX on the SurveyX test set (35.62 vs.\ 29.60 LLM-Judge total) and outperforms GPT-5 Nano, DeepSeek-R1, and Gemini 2.5 Flash-Lite on the self-constructed test set.}
 
-\vspace{4pt}
-{\small\color{muted}
-Reformulates survey outline writing as an end-to-end task that maps paper metadata to a hierarchical outline. Curates a high-quality dataset distilled from 2.82M arXiv, 252k bioRxiv, and 72k medRxiv records, with Chain-of-Thought reasoning chains generated via DeepSeek-R1. Trains an 8B reasoning model (Qwen3-8B) in two stages: SFT cold-start followed by GRPO with a Tree-Edit-Distance structural reward and a format-compliance reward. Establishes an LLM-as-a-Judge benchmark covering five criteria (Structure Locate / Detail, Content Exclusion / Depth, Pragmatics Concise) plus a structural-distance metric. \textbf{Meow-8B-SFT-GRPO} surpasses SurveyX (35.62 vs.\ 29.60 LLM-Judge total) and outperforms GPT-5 Nano, DeepSeek-R1, and Gemini 2.5 Flash-Lite on the SurveyX test set.}
+  \item \textbf{\color{ink}Yuan Shan}.
+  \textit{``Age-Dependent Heterogeneity in the Association Between Physical Activity and Mental Distress: A Causal Machine Learning Analysis of 3.2 Million U.S.\ Adults.''}
+  \textbf{arXiv:2604.19066, 2026.}
+  \;\href{https://arxiv.org/abs/2604.19066}{[arXiv]}\;
+  \href{https://github.com/cedricshan/pa-fmd-hte}{[Code]}\\[3pt]
+  {\small\color{muted}
+  Pools ten consecutive annual waves of the U.S.\ Behavioral Risk Factor Surveillance System (BRFSS, 2015--2024; n $=$ 3{,}242{,}218) to study how the association between leisure-time physical activity (PA) and frequent mental distress (FMD) varies with age. Survey-weighted logistic regression gives adjusted odds ratios for PA from 0.89 (ages 18--24) to 0.50 (ages 55--64), with the protective association strengthening monotonically with age; among 18--24-year-olds it has eroded over the decade, reaching the null (OR 1.01) in both 2018 and 2024. A Causal Forest under Double Machine Learning independently identifies age as the dominant driver of effect heterogeneity (feature importance $=$ 0.39, $2.5\times$ the next predictor). E-values, propensity-score overlap checks, placebo tests and imputation comparisons support the robustness of the findings.}
 
-% ============== UNDER REVIEW ==============
-\section{MANUSCRIPTS UNDER REVIEW}
+  \item \textbf{\color{ink}Yuan Shan}, Z.~Aharoni, M.~Alabbas, R.~Larrea, H.~D.~Pfister.
+  \textit{``Knowing What to Say and When: Proactive Hazard Alerts for Visually Impaired Pedestrians with a Lightweight Vision-Language Model.''}
+  \textbf{Manuscript in submission, 2026.}
+  \;\href{https://cedricshan.github.io/streetwise/}{[Showcase]}\;
+  \href{https://anonymous.4open.science/r/streetwise-B7E9}{[Code]}\\[3pt]
+  {\small\color{muted}
+  StreetWise offloads geometry, motion and timing to a perception front-end and an utterance gate, so a FastVLM-0.5B generator composes each spoken alert from one frame plus perception text. Trained by LoRA SFT of a 7B teacher, sequence-level distillation, and Dr.~GRPO with a programmatic reward. On StreetWise-Bench (300 clips, VLM judge, 1--4 scale) the 0.5B model scores 3.00 vs.\ 3.29 for GPT-5.6-terra and above every open-weight model evaluated (up to 38B), with 59\,ms time to first token on one H200 GPU. Also introduces StreetWise-20K, 20k relabeled egocentric walking clips.}
+\end{enumerate}
 
-\noindent
-\textbf{\color{ink}Yuan Shan}, Z.~Aharoni, M.~Alabbas, R.~Larrea, H.~D.~Pfister.
-\textit{``Knowing What to Say and When: Proactive Hazard Alerts for Visually Impaired Pedestrians with a Lightweight Vision-Language Model.''}
-\textbf{Under review, 2026.}
-\;\href{https://cedricshan.github.io/streetwise/}{[Showcase]} \;\href{https://anonymous.4open.science/r/streetwise-B7E9}{[Code]}
-
-\vspace{4pt}
-{\small\color{muted}
-StreetWise offloads geometry, motion and timing to a perception front-end and an utterance gate, so a FastVLM-0.5B generator composes each spoken alert from one frame plus perception text. Trained by LoRA SFT of a 7B teacher, sequence-level distillation, and Dr.~GRPO with a programmatic reward. On StreetWise-Bench (300 clips, VLM judge, 1--4 scale) the 0.5B model scores 3.00 vs.\ 3.29 for GPT-5.6-terra and above every open-weight model evaluated (up to 38B), with 59\,ms time to first token. Also introduces StreetWise-20K, 20k relabeled egocentric walking clips.}
-
-% ============== WORKING PAPERS ==============
-\section{WORKING PAPERS}
-
-\noindent
-\textbf{\color{ink}Self-Evolving Reinforcement Learning for LLM Agents.} \textit{In preparation.}\\[2pt]
-{\small\color{muted}\itshape Research project on reinforcement-learning-driven self-evolution for large language model agents.}
+% ============== PRESENTATIONS ==============
+\section{PRESENTATIONS}
+\begin{itemize}
+  \litem{\textit{``MEOW: End-to-End Outline Writing for Automatic Academic Survey.''} Poster, IEEE ICASSP 2026, Barcelona, Spain.}{May 2026}
+  \litem{\textit{``FC-VFI: Faithful and Consistent Video Frame Interpolation for High-FPS Slow Motion Video Generation''} (G.~Ding, H.~Chen, X.~Xu). Oral presentation as proxy presenter, IEEE ICASSP 2026, Barcelona, Spain.}{May 2026}
+  \litem{\textit{``Lumi: Proactive Hazard Alerting on Smart Glasses for Blind \& Low-Vision Users.''} Poster, Duke Data+ 2026 final poster session, Durham, NC.}{Jul 2026}
+\end{itemize}
 
 % ============== EXPERIENCE ==============
 \section{INDUSTRY \& RESEARCH EXPERIENCE}
 
 \entry{Duke University \,\textemdash\, Graduate Research Assistant}{Under the guidance of Prof.\ Henry D.\ Pfister and Dr.\ Ziv Aharoni \,\textbar\, \href{https://www.youtube.com/watch?v=A2kWoNUxzRc&t=81s}{[Interview]}}{May 2026 -- Present}{}\\[1pt]
-{\small\color{accent}\itshape First-author manuscript under review (2026)}
+{\small\color{accent}\itshape First-author manuscript in submission (2026)}
 \begin{itemize}
-  \item First-authored \textbf{StreetWise}, a two-tier vision-language system that gives blind and low-vision pedestrians proactive spoken hazard alerts from smart-glasses video.
-  \item Designed the training pipeline: LoRA SFT of a \textbf{FastVLM-7B} teacher, sequence-level distillation into \textbf{FastVLM-0.5B}, then \textbf{Dr.~GRPO} with a programmatic five-term reward (hazard coverage, action, false-clear, brevity, grounding).
+  \item First author and project lead of \textbf{StreetWise} (team with two undergraduate students), a two-tier vision-language system that gives blind and low-vision pedestrians proactive spoken hazard alerts from smart-glasses video.
+  \item Designed the architecture: a perception front-end writes object geometry and motion as text and a learned gate decides when to speak, so the 0.5B generator reads one frame plus perception text; in the ablation this input scores 2.91 vs.\ 2.65 for nine raw frames.
+  \item Designed the training pipeline: LoRA SFT of a \textbf{FastVLM-7B} teacher, sequence-level distillation into \textbf{FastVLM-0.5B}, then \textbf{Dr.~GRPO} with a programmatic five-term reward (hazard coverage, action, false-clear, brevity, grounding), designed with guidance from a low-vision rehabilitation specialist.
   \item Built \textbf{StreetWise-20K} by relabeling 20k clips from WAD, WRD and EgoBlind into structured alerts (hazard, clock direction, motion, scene, danger level) with a single frontier-VLM pipeline.
   \item Built \textbf{StreetWise-Bench} (300 clips): a VLM-judge rubric over actionability, sufficiency, conciseness and honesty plus time-to-first-token latency; reproduced the WAD GPT-Score and VIABench protocols for external comparison.
-  \item Result: the 0.5B generator scores \textbf{3.00} vs.\ \textbf{3.29} for GPT-5.6-terra and above every open-weight model evaluated (up to 38B), at \textbf{59\,ms} time to first token; first among streaming systems on VIABench MPS.
-  \item Deployed the 0.5B model as \textbf{Lumi} on an iPhone paired with \textbf{Mentra Live} smart glasses.
+  \item Result: the 0.5B generator scores \textbf{3.00} vs.\ \textbf{3.29} for GPT-5.6-terra and above every open-weight model evaluated (up to 38B), at \textbf{59\,ms} time to first token on one H200 GPU; first among streaming systems on VIABench MPS.
+  \item Deployed the 0.5B model as \textbf{Lumi} on an iPhone paired with \textbf{Mentra Live} smart glasses (\href{https://cedricshan.github.io/lumi/}{[Demo]}), and fixed a data race in the MentraOS iOS Bluetooth SDK (\href{https://github.com/Mentra-Community/MentraOS/pull/3104}{[Pull request \#3104]}).
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Wenge Tech \,\textemdash\, LLM Algorithm Engineer Intern}{Beijing, China}{May 2025 -- Oct 2025}{}\\[1pt]
-{\small\color{accent}\itshape Work accepted at IEEE ICASSP 2026 (co-first author)}
+{\small\color{accent}\itshape Work published at IEEE ICASSP 2026 (co-first author)}
 \begin{itemize}
-  \item Co-designed and built \textbf{MEOW}, the first metadata-driven, end-to-end LLM framework that maps paper metadata to hierarchical academic survey outlines in a single inference step, replacing prior multi-agent template workflows that produce shallow, rigid outlines.
-  \item Built the data pipeline that curated and filtered \textbf{2.82M arXiv}, \textbf{252k bioRxiv}, and \textbf{72k medRxiv} records into a high-quality survey dataset; enriched references via vector retrieval (\texttt{all-MiniLM-L6-v2}) and distilled Chain-of-Thought reasoning chains using \textbf{DeepSeek-R1} to bridge metadata input and outline output.
+  \item Co-designed and built \textbf{MEOW}, a metadata-driven, end-to-end LLM framework that maps paper metadata to hierarchical academic survey outlines in a single inference step, in place of multi-agent template workflows.
+  \item Built the data pipeline that curated and filtered \textbf{2.82M arXiv}, \textbf{252k bioRxiv}, and \textbf{72k medRxiv} records into a survey dataset; enriched references via vector retrieval (\texttt{all-MiniLM-L6-v2}) and distilled Chain-of-Thought reasoning chains using \textbf{DeepSeek-R1} to bridge metadata input and outline output.
   \item Trained \textbf{Qwen3-8B} in two stages: SFT cold-start on the CoT-annotated corpus, followed by Group Relative Policy Optimization (\textbf{GRPO}) with a Tree-Edit-Distance \textit{structural similarity reward} and a binary \textit{format-compliance reward}, weighted by $\lambda$.
   \item Established an LLM-as-a-Judge evaluation framework covering five criteria (Structure Locate / Detail, Content Exclusion / Depth, Pragmatics Concise) plus a structural-distance metric; released the benchmark, training corpus, and evaluation scripts publicly on Hugging Face and GitHub.
-  \item Used \textbf{vLLM} to accelerate both inference and RL training; \textbf{Meow-8B-SFT-GRPO} surpassed SurveyX (35.62 vs.\ 29.60 LLM-Judge total) and beat GPT-5 Nano, DeepSeek-R1, and Gemini 2.5 Flash-Lite on the SurveyX test set.
+  \item Used \textbf{vLLM} to accelerate both inference and RL training; \textbf{Meow-8B-SFT-GRPO} surpassed SurveyX on the SurveyX test set (35.62 vs.\ 29.60 LLM-Judge total) and beat GPT-5 Nano, DeepSeek-R1, and Gemini 2.5 Flash-Lite on the self-constructed test set.
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Lakala Payment \,\textemdash\, Data Engineering Intern}{Beijing, China}{Jul 2024 -- Aug 2024}{}
 \begin{itemize}
   \item Assisted in the development and maintenance of the company's internal data platform using Hadoop ecosystem tools.
@@ -163,18 +169,20 @@ StreetWise offloads geometry, motion and timing to a perception front-end and an
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Beijing Academy of Artificial Intelligence (BAAI) \,\textemdash\, Research Intern}{Beijing, China}{Jun 2023 -- Oct 2023}{}
 \begin{itemize}
-  \item Contributed to BAAI's 3D electron-microscopy (EM) processing toolchain, focusing on advanced neuron-segmentation methodologies including PyTorch Connectomics (PyTC) and Local Shape Descriptors (LSD).
+  \item Contributed to BAAI's 3D electron-microscopy (EM) processing toolchain, focusing on neuron-segmentation methods including PyTorch Connectomics (PyTC) and Local Shape Descriptors (LSD).
   \item Built reproducible training pipelines for large-volume connectomics data, covering preprocessing, augmentation, and patch-based inference for cubic-micron EM volumes.
-  \item Optimized segmentation models via systematic hyperparameter tuning combining Grid Search and Bayesian Optimization, materially improving segmentation quality on benchmark volumes.
+  \item Optimized segmentation models via systematic hyperparameter tuning combining Grid Search and Bayesian Optimization, improving segmentation quality on benchmark volumes.
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Tencent \,\textemdash\, Machine Learning Engineering Intern}{Tencent Video, Beijing, China}{Jun 2022 -- Aug 2022}{}
 \begin{itemize}
   \item Independently owned an end-to-end ML project to surface high-potential video categories on the Tencent Video platform, from data extraction and cleaning through algorithm design, evaluation, and stakeholder reporting.
-  \item Built scalable data pipelines on Tencent's internal task-scheduling platform, handling dependency resolution across heterogeneous data sources.
+  \item Built weekly scheduled data pipelines on Tencent's internal task-scheduling platform, handling dependency resolution across heterogeneous data sources.
   \item Engineered an XGBoost-based scoring model producing quantitative indicators of video-category potential; tuned the model with cross-validated hyperparameter search.
   \item Wrote production SQL and Python against large-scale internal data warehouses to extract, join, and transform features at scale.
   \item Deployed Spark for distributed feature engineering and model scoring, keeping the pipeline tractable on volumes of up to \textbf{7,500,000 records}.
@@ -182,9 +190,8 @@ StreetWise offloads geometry, motion and timing to a perception front-end and an
 \end{itemize}
 
 % ============== TEACHING ==============
-% Keep the heading with its first entry rather than stranding it at a page foot.
 \Needspace*{7\baselineskip}
-\section{TEACHING}
+\section{TEACHING \& MENTORING}
 
 \entry{Teaching Assistant \,\textemdash\, DECISION 520Q: Data Science for Business}{The Fuqua School of Business, Duke University}{Fall 2026}{}
 \begin{itemize}
@@ -192,16 +199,31 @@ StreetWise offloads geometry, motion and timing to a perception front-end and an
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Teaching Assistant \,\textemdash\, DECISION 516: Quantitative Business Analysis}{The Fuqua School of Business, Duke University}{Fall 2026}{}
 \begin{itemize}
   \item Support the core quantitative analysis course: lead review sessions, hold office hours, and grade assignments.
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Teaching Assistant \,\textemdash\, DECISION 546Q: Modern Analytics}{The Fuqua School of Business, Duke University}{Fall 2026}{}
 
+\vspace{6pt}
+\Needspace*{5\baselineskip}
+\entry{Peer Tutor}{Duke Kunshan University}{Aug 2021 -- May 2024}{}
+\begin{itemize}
+  \item Tutored STATS 102 Introduction to Data Science, CS 201 Introduction to Programming and Data Structures, and MATH 305 Advanced Linear Algebra; certified through the CRLA International Tutor Training Program Certification (ITTPC).
+\end{itemize}
+
+\vspace{4pt}
+\Needspace*{5\baselineskip}
+\entry{Peer Mentor}{Duke Kunshan University}{Jul 2022 -- May 2024}{}
+\begin{itemize}
+  \item Selected for the Peer Leader Recruitment Committee.
+\end{itemize}
+
 % ============== PROJECTS ==============
-% Keep the heading with its first entry rather than stranding it at a page foot.
 \Needspace*{7\baselineskip}
 \section{PROJECTS}
 
@@ -214,6 +236,7 @@ StreetWise offloads geometry, motion and timing to a perception front-end and an
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Music Chat Recommender \,\textemdash\, LLM-mediated multi-turn recommender}{\href{https://huggingface.co/spaces/Cedric1218/music-chat-recommender}{Live Demo} \,\textbar\, \href{https://github.com/cedricshan/music-chat-recommender}{GitHub}}{Apr 2026}{}
 \begin{itemize}
   \item Built a chat-first music recommender that parses free-form English requests (e.g.\ ``sad songs for a rainy evening, but no Coldplay''), runs live searches, and returns an ordered short-list with embedded YouTube playback.
@@ -224,18 +247,8 @@ StreetWise offloads geometry, motion and timing to a perception front-end and an
 \end{itemize}
 
 \vspace{4pt}
-\entry{Age-Dependent Heterogeneity in the PA -- Mental-Distress Association}{Causal ML on BRFSS 2015--2024 \,\textbar\, \href{https://github.com/cedricshan/pa-fmd-hte}{GitHub}}{Apr 2026}{}
-\begin{itemize}
-  \item Pooled \textbf{ten consecutive annual waves} of the U.S.\ Behavioral Risk Factor Surveillance System (BRFSS, 2015--2024; \textbf{n $=$ 3{,}242{,}218} adults after complete-case filtering) to test whether the protective association between leisure-time physical activity (PA) and frequent mental distress (FMD) varies systematically by age.
-  \item Fit \textbf{survey-weighted logistic regression} with raked sampling weights, sandwich SEs clustered on PSU, and a formal PA $\times$ Age likelihood-ratio test for effect modification; ran age-stratified models within each of six age groups and a three-way PA $\times$ Age $\times$ Year interaction for temporal change.
-  \item Independently estimated heterogeneous treatment effects via \textbf{Causal Forest under Double Machine Learning} (\texttt{CausalForestDML} in EconML), with HistGradientBoosting nuisance models and 2-fold cross-fitting, recovering the conditional ATE as a function of covariates without pre-specifying subgroups.
-  \item \textbf{Found a striking, monotonic age gradient}: PA odds ratio for FMD ranges from \textbf{0.89} (ages 18--24) to \textbf{0.50} (ages 55--64); the Causal Forest independently identifies \textbf{age as the dominant heterogeneity driver} (feature importance $=$ 0.39, $2.5\times$ the next predictor).
-  \item \textbf{Documented a novel temporal finding}: the already-weak protective effect among 18--24-year-olds has been eroding over the decade, reaching the null in both \textbf{2018 and 2024} and paralleling the deepening youth mental-health crisis.
-  \item Validated robustness with \textbf{E-values} for unmeasured confounding, propensity-score overlap diagnostics, a placebo test on a non-causal outcome, and a conditional-imputation sensitivity analysis on missing income.
-\end{itemize}
-
-\vspace{4pt}
-\entry{Optimizing Turbine Blade Design under Operational Uncertainty}{Robust DOE + Surrogate Modeling \,\textbar\, \href{https://github.com/cedricshan/Optimizing-Turbine-Blade-Design}{GitHub}}{Apr 2026}{}
+\Needspace*{5\baselineskip}
+\entry{Optimizing Turbine Blade Design under Operational Uncertainty}{Modern Design of Experiments \,\textbar\, Robust DOE + Surrogate Modeling \,\textbar\, \href{https://github.com/cedricshan/Optimizing-Turbine-Blade-Design}{GitHub}}{Apr 2026}{}
 \begin{itemize}
   \item Tackled a \textbf{constrained robust optimization} problem on a finite-element gas-turbine-blade simulator: minimize expected maximum von Mises stress subject to a strict displacement feasibility constraint ($d < 1.3\times10^{-3}$\,m), under uncontrollable perturbations of cooling temperature ($\pm 2^{\circ}\text{C}$) and pressure load ($\pm 10^4$\,Pa), all within a hard \textbf{300-evaluation simulation budget}.
   \item Designed a \textbf{four-phase pipeline}: (i) 100-point maximin Latin Hypercube Design over the 6-D unit hypercube; (ii) Gaussian Process surrogate with \textbf{Mat\'ern-5/2 kernel and ARD length-scales}, achieving \textbf{10-fold CV $R^{2}>0.994$} on both stress and displacement; (iii) 150 sequential runs driven by an \textbf{Expected Improvement with Constraints} acquisition, augmented by a Gaussian proximity penalty for batch diversification; (iv) 27-run robust grid validation ($3\times3$ perturbation grid on 3 candidates) plus 23 random validation runs.
@@ -244,30 +257,33 @@ StreetWise offloads geometry, motion and timing to a perception front-end and an
 \end{itemize}
 
 \vspace{4pt}
-\entry{Paper Helicopter --- Sequential DOE}{STA 643 \,\textbar\, \href{https://github.com/cedricshan/Paper-Helicopter-DOE}{GitHub}}{Apr 2026}{}
+\Needspace*{5\baselineskip}
+\entry{Paper Helicopter --- Sequential DOE}{Modern Design of Experiments \,\textbar\, \href{https://github.com/cedricshan/Paper-Helicopter-DOE}{GitHub}}{Apr 2026}{}
 \begin{itemize}
   \item End-to-end design optimization via fractional-factorial screening, confirmation runs, response-surface (RSM) optimization, and validation experiments.
 \end{itemize}
 
 \vspace{4pt}
-\entry{Bradley--Terry Analysis of the English Premier League}{\href{https://docs.google.com/presentation/d/1mncW87F79ezDnqah3qGSjqWAFXMQzGMNqfB2MTYl6jM/edit}{Slides} \,\textbar\, \href{https://github.com/cedricshan/Bradley-Terry-Model-Analysis-of-the-English-Premier-League}{GitHub}}{Mar 2026}{}
+\Needspace*{5\baselineskip}
+\entry{Bradley--Terry Analysis of the English Premier League}{\href{https://docs.google.com/presentation/d/1mncW87F79ezDnqah3qGSjqWAFXMQzGMNqfB2MTYl6jM/edit}{Slides} \,\textbar\, \href{https://github.com/cedricshan/Bradley-Terry-Model-Analysis-of-the-English-Premier-League}{GitHub}}{2023 -- 2026}{}
 \begin{itemize}
   \item Applied the \textbf{Bradley--Terry} paired-comparison framework to \textbf{7{,}860} EPL match results across 21 seasons (2005/06--2025/26, 44 clubs) to estimate relative team strengths and quantify home advantage; reformulated the base BT model as logistic regression to enable standard MLE inference and asymptotic Wald / likelihood-ratio tests.
   \item Extended the analysis with the \textbf{Davidson} formulation to absorb the 24\% of matches ending in draws, plus \textbf{season-specific} and \textbf{team-specific} home-advantage intercepts; validated each extension via nested LRT and AIC comparison.
-  \item Estimated the home-team odds boost at $\hat{\theta}\!\approx\!1.64\times$ ($p\!<\!10^{-15}$ under all model variants); team-strength estimates from BT and Davidson agreed at $r\!=\!0.990$, confirming robustness.
-  \item Detected a \textbf{significant secular decline} in home advantage over the study window and a \textbf{near-complete collapse} during the 2020/21 spectator-less COVID season ($\hat{\alpha}\!\approx\!-0.10$) --- direct empirical support for the causal role of crowds.
+  \item Home advantage ($\hat\theta = 1.64$) declines by 0.021 log-odds per season (from about 2.0 to 1.3) and vanishes in 452 closed-doors matches ($\hat\delta = -0.50$, SE 0.12; $\hat\theta \approx 1.02$ without spectators).
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{HIV Self-Testing Study --- Reproduction}{Reproducibility in Public Health \,\textbar\, \href{https://github.com/cedricshan/HIV-Self-Testing-Study-Reproduce}{GitHub}}{Jan 2026}{}
 \begin{itemize}
   \item Careful reproduction of a published HIV self-testing study, validating statistical methodology, effect estimates, and robustness checks.
 \end{itemize}
 
 \vspace{4pt}
+\Needspace*{5\baselineskip}
 \entry{Football Transfer Market Visualization}{Team Leader (3-person team) \,\textbar\, \href{https://transfer-market-vis.netlify.app/}{Live Demo} \,\textbar\, \href{https://github.com/cedricshan/Football-Transfer-Market-Visualization}{GitHub}}{Sep 2023 -- Oct 2023}{}
 \begin{itemize}
-  \item Led a 3-person STATS 401 team end-to-end: scoped the research questions, defined the data model, and split engineering and design responsibilities.
+  \item Led a 3-person team end-to-end: scoped the research questions, defined the data model, and split engineering and design responsibilities.
   \item Wrote the full Python data-cleaning pipeline; designed the interactive UI and visual encoding from scratch in D3.js, letting users drill down by club, season, and league.
   \item Shipped a publicly hosted visualization at \href{https://transfer-market-vis.netlify.app/}{transfer-market-vis.netlify.app}.
 \end{itemize}
@@ -276,20 +292,33 @@ StreetWise offloads geometry, motion and timing to a perception front-end and an
 \section{HONORS \& AWARDS}
 \begin{itemize}
   \item Dean's List with Distinction, Duke Kunshan University.
-  \item Finalist Prize, Interdisciplinary Contest in Modeling (MCM/ICM).
-  \item First Prize, National Olympiad in Informatics in Provinces (NOIP).
+  \item Finalist Prize (top 3\%), 2022 Interdisciplinary Contest in Modeling (MCM/ICM).
+  \item Shortlisted for the final round, 2023 Duke DataFest.
+  \item First Prize, 2018 National Olympiad in Informatics in Provinces (NOIP).
   \item Outstanding Peer Mentor and Outstanding Peer Tutor, Duke Kunshan University (2022--2024).
-  \item Selected as \textbf{Best Volunteer}, 7th China Buyout Fund Annual Conference, Chinese Museum of Funds.
 \end{itemize}
 
 % ============== LEADERSHIP ==============
+\Needspace*{8\baselineskip}
 \section{LEADERSHIP \& SERVICE}
 \begin{itemize}
-  \item \textbf{Technical Intern}, Beijing 2022 Olympic \& Paralympic Winter Games --- Organising Committee. \hfill {\small\color{soft} Dec 2021 -- Jan 2022}\\
+  \litem{\textbf{Team Leader and Programmer}, United Platform --- Duke Kunshan University Innovation Incubator project.}{Nov 2021 -- Nov 2023}\\
+  Founded and led the AA-level incubator project, with annual funding of RMB 25,000, to build a platform for inter-university exchange; developed its WeChat Mini Program in JavaScript, CSS and HTML.
+  \litem{\textbf{Technical Intern}, Beijing 2022 Olympic \& Paralympic Winter Games --- Organising Committee.}{Dec 2021 -- Jan 2022}\\
   Conducted statistical analysis of the IOC global technical partners' transportation demands during pre-Games operations; compiled briefing materials informing vehicle allocation and route planning.
-  \item \textbf{Volunteer}, Duke China-U.S.\ Summit 2023 Committee. \hfill {\small\color{soft} Jun 2023 -- Jul 2023}
-  \item \textbf{Orientation Leader}, Kunshan Student Orientation Peers (KSOP) at Duke. \hfill {\small\color{soft} Nov 2022 -- May 2023}
-  \item \textbf{Committee Member}, Duke Kunshan University 2024 Major Fair. \hfill {\small\color{soft} Feb 2024 -- Mar 2024}
+  \litem{\textbf{Volunteer}, Duke China-U.S.\ Summit 2023 Committee.}{Jun 2023 -- Jul 2023}
+  \litem{\textbf{Orientation Leader}, Kunshan Student Orientation Peers (KSOP) at Duke.}{Nov 2022 -- May 2023}\\
+  Led the program with an orientation team of 10: organized welcome events for new students, regular welcome dinners, information sessions and sharing sessions, and helped international students on exchange at Duke settle into campus life.
+  \litem{\textbf{Committee Member}, Duke Kunshan University 2024 Major Fair.}{Feb 2024 -- Mar 2024}
+  \litem{Selected as \textbf{Best Volunteer}, 7th China Buyout Fund Annual Conference, Chinese Museum of Funds.}{Sep 2021 -- Oct 2021}
+  \litem{\textbf{Member}, Duke Kunshan University varsity soccer team.}{2021 -- 2022}
+\end{itemize}
+
+% ============== SKILLS ==============
+\section{SKILLS}
+\begin{itemize}
+  \item \textbf{Programming:} Python (PyTorch, Hugging Face Transformers, vLLM), R (Shiny), SQL, Spark/Hadoop, C/C++, D3.js, LaTeX; SLURM on HPC clusters.
+  \item \textbf{Languages:} Mandarin Chinese (native), English (proficient).
 \end{itemize}
 
 \end{document}
