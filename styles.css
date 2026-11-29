@@ -350,6 +350,12 @@ body::before {
 }
 .title-name {
   display: block;
+  white-space: nowrap;
+}
+.title-cn {
+  font-size: .38em;
+  font-style: normal;
+  margin-left: .2em;
 }
 .title-name em {
   font-style: italic;
