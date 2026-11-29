@@ -141,7 +141,7 @@ Post-training of large language and vision-language models (supervised fine-tuni
 \begin{itemize}
   \item First author and project lead of \textbf{StreetWise} (team with two undergraduate students), a two-tier vision-language system that gives blind and low-vision pedestrians proactive spoken hazard alerts from smart-glasses video.
   \item Designed the architecture: a perception front-end writes object geometry and motion as text and a learned gate decides when to speak, so the 0.5B generator reads one frame plus perception text; in the ablation this input scores 2.91 vs.\ 2.65 for nine raw frames.
-  \item Designed the training pipeline: LoRA SFT of a \textbf{FastVLM-7B} teacher, sequence-level distillation into \textbf{FastVLM-0.5B}, then \textbf{Dr.~GRPO} with a programmatic five-term reward (hazard coverage, action, false-clear, brevity, grounding), designed with guidance from a low-vision rehabilitation specialist.
+  \item Designed the training pipeline: LoRA SFT of a \textbf{FastVLM-7B} teacher, sequence-level distillation into \textbf{FastVLM-0.5B}, then \textbf{Dr.~GRPO} with a programmatic five-term reward (hazard coverage, action, false-clear, brevity, grounding); the reward was designed through statistical modeling under the guidance of a specialist at the Duke Eye Center.
   \item Built \textbf{StreetWise-20K} by relabeling 20k clips from WAD, WRD and EgoBlind into structured alerts (hazard, clock direction, motion, scene, danger level) with a single frontier-VLM pipeline.
   \item Built \textbf{StreetWise-Bench} (300 clips): a VLM-judge rubric over actionability, sufficiency, conciseness and honesty plus time-to-first-token latency; reproduced the WAD GPT-Score and VIABench protocols for external comparison.
   \item Result: the 0.5B generator scores \textbf{3.00} vs.\ \textbf{3.29} for GPT-5.6-terra and above every open-weight model evaluated (up to 38B), at \textbf{59\,ms} time to first token on one H200 GPU; first among streaming systems on VIABench MPS.
@@ -165,7 +165,7 @@ Post-training of large language and vision-language models (supervised fine-tuni
 \entry{Lakala Payment \,\textemdash\, Data Engineering Intern}{Beijing, China}{Jul 2024 -- Aug 2024}{}
 \begin{itemize}
   \item Assisted in the development and maintenance of the company's internal data platform using Hadoop ecosystem tools.
-  \item Designed and developed the internal data platform's data quality monitoring system.
+  \item Designed and helped develop the internal data platform's data quality monitoring system.
 \end{itemize}
 
 \vspace{4pt}
@@ -229,9 +229,8 @@ Post-training of large language and vision-language models (supervised fine-tuni
 
 \entry{World Cup 2026 \,\textemdash\, Commercial Intelligence Dashboard}{\href{https://019fc17e-1d8b-e115-70c7-734a309d5956.share.connect.posit.cloud/}{Live Demo}}{Aug 2026}{}
 \begin{itemize}
-  \item Built an end-to-end \textbf{R Shiny} data product on the first 48-team World Cup: an ETL pipeline reconstructs a \textbf{minute-by-minute scoreline} for all \textbf{104 matches} from a \textbf{49{,}520-match} international record, with in-pipeline assertions on round structure and per-match reconciliation of goal tallies against published scorelines that halt the build on any mismatch rather than passing silently.
-  \item Designed three original measures for commercial questions: a \textbf{Clutch Index} weighting every goal by round, timing and scoreline situation to value goals rather than count them; a \textbf{Drama Score} with five viewer-adjustable weights for broadcast scheduling, shipped with a sensitivity analysis over 150 alternative weightings; and \textbf{$k$-means style archetypes} over six dimensions grouping all 48 teams into three playing profiles.
-  \item \textbf{Key finding --- volume and value separate at the very top}: the Golden Boot winner scored 10 goals but indexes \textbf{89.5}, while a 7-goal player tops the value ranking on 5 knockout goals. Separately identified that the champions ranked only mid-table for goals scored yet conceded a tournament-low \textbf{0.12} per match --- winning on defence, not firepower.
+  \item Built an end-to-end \textbf{R Shiny} data product on the first 48-team World Cup: an ETL pipeline reconstructs a \textbf{minute-by-minute scoreline} for all \textbf{104 matches} from a \textbf{49{,}520-match} international record.
+  \item Designed three original measures for commercial questions: a \textbf{Clutch Index} weighting every goal by round, timing and scoreline situation to value goals rather than count them; a \textbf{Drama Score} with five viewer-adjustable weights for broadcast scheduling, shipped with a sensitivity analysis over 150 alternative weightings; and \textbf{$k$-means style archetypes} over six dimensions.
   \item Engineered for maintenance: modular Shiny architecture (one module per view) with the analytical layer written as pure functions carrying no reactive dependencies, so it is testable outside the running app; \textbf{114 unit tests} covering metric computation and data integrity; deployed publicly on Posit Connect Cloud.
 \end{itemize}
 
@@ -240,10 +239,9 @@ Post-training of large language and vision-language models (supervised fine-tuni
 \entry{Music Chat Recommender \,\textemdash\, LLM-mediated multi-turn recommender}{\href{https://huggingface.co/spaces/Cedric1218/music-chat-recommender}{Live Demo} \,\textbar\, \href{https://github.com/cedricshan/music-chat-recommender}{GitHub}}{Apr 2026}{}
 \begin{itemize}
   \item Built a chat-first music recommender that parses free-form English requests (e.g.\ ``sad songs for a rainy evening, but no Coldplay''), runs live searches, and returns an ordered short-list with embedded YouTube playback.
-  \item Designed a \textbf{two-call LLM architecture}: an intent-parsing call extracts a Pydantic-typed \texttt{SearchQuery} (mood, genres, exclusions, year range, control flags) from the latest user turn plus a serialized memory; a rerank-and-reply call selects from the candidate pool and writes the human-facing reply, with both outputs validated against Pydantic schemas to make malformed LLM outputs unrecoverable failures rather than crashes.
+  \item Designed a \textbf{two-call LLM architecture}: an intent-parsing call extracts a Pydantic-typed \texttt{SearchQuery} (mood, genres, exclusions, year range, control flags) from the latest user turn plus a serialized memory; a rerank-and-reply call selects from the candidate pool and writes the human-facing reply, with both outputs validated against Pydantic schemas.
   \item Implemented a \textbf{provider abstraction} over \textbf{Groq Llama 3.3 70B} (primary, JSON mode) and \textbf{Gemini 2.5 Flash-Lite} (fallback) to absorb mid-project free-tier policy changes from both Spotify (API deprecation, Nov 2024) and Google.
-  \item Pivoted the music backend from Spotify to the keyless \textbf{iTunes Search API} after the Spotify Web API was restricted; reconstructed similarity reasoning from search alone via a fan-out strategy that issues 1--6 facet-specific queries per intent.
-  \item Built per-session \texttt{ConversationState} (likes, dislikes, must-exclude artists, history) so follow-ups like ``stop recommending Drake'' and ``more diverse next time'' work without restating context; orchestrated everything in a single Gradio app deployed publicly on Hugging Face Spaces.
+  \item Orchestrated everything in a single Gradio app deployed publicly on Hugging Face Spaces.
 \end{itemize}
 
 \vspace{4pt}
@@ -302,15 +300,15 @@ Post-training of large language and vision-language models (supervised fine-tuni
 \Needspace*{8\baselineskip}
 \section{LEADERSHIP \& SERVICE}
 \begin{itemize}
-  \litem{\textbf{Team Leader and Programmer}, United Platform --- Duke Kunshan University Innovation Incubator project.}{Nov 2021 -- Nov 2023}\\
+  \litem{\textbf{Team Leader}, United Platform --- Duke Kunshan University Innovation Incubator project.}{Nov 2021 -- Nov 2023}\\
   Founded and led the AA-level incubator project, with annual funding of RMB 25,000, to build a platform for inter-university exchange; developed its WeChat Mini Program in JavaScript, CSS and HTML.
   \litem{\textbf{Technical Intern}, Beijing 2022 Olympic \& Paralympic Winter Games --- Organising Committee.}{Dec 2021 -- Jan 2022}\\
   Conducted statistical analysis of the IOC global technical partners' transportation demands during pre-Games operations; compiled briefing materials informing vehicle allocation and route planning.
   \litem{\textbf{Volunteer}, Duke China-U.S.\ Summit 2023 Committee.}{Jun 2023 -- Jul 2023}
   \litem{\textbf{Orientation Leader}, Kunshan Student Orientation Peers (KSOP) at Duke.}{Nov 2022 -- May 2023}\\
-  Led the program with an orientation team of 10: organized welcome events for new students, regular welcome dinners, information sessions and sharing sessions, and helped international students on exchange at Duke settle into campus life.
+  Led the program with an orientation team of 10: organized welcome events for new students, information sessions and sharing sessions, and helped international students on exchange at Duke settle into campus life.
   \litem{\textbf{Committee Member}, Duke Kunshan University 2024 Major Fair.}{Feb 2024 -- Mar 2024}
-  \litem{Selected as \textbf{Best Volunteer}, 7th China Buyout Fund Annual Conference, Chinese Museum of Funds.}{Sep 2021 -- Oct 2021}
+  \litem{Named \textbf{Best Volunteer}, 7th China Buyout Fund Annual Conference, Chinese Museum of Funds.}{Sep 2021 -- Oct 2021}
   \litem{\textbf{Member}, Duke Kunshan University varsity soccer team.}{2021 -- 2022}
 \end{itemize}
 

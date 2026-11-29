@@ -510,11 +510,9 @@
             <p class="project-desc">
               R Shiny dashboard reading the first 48-team World Cup commercially. An ETL
               pipeline rebuilds a <strong>minute-by-minute scoreline</strong> for all 104
-              matches from a 49,520-match record, with assertions that halt the build on
-              any mismatch. Three custom measures — a goal-value index, a
-              viewer-weighted watchability score, and k-means style archetypes — separate
-              goal <em>volume</em> from goal <em>value</em>: the Golden Boot winner is not
-              the most valuable attacker. <strong>Live demo</strong>, 114 unit tests.
+              matches from a 49,520-match record. Three custom measures: a goal-value
+              index, a viewer-weighted watchability score, and k-means style archetypes.
+              <strong>Live demo</strong>, 114 unit tests.
             </p>
             <ul class="tag-row">
               <li>R</li><li>Shiny</li><li>echarts4r</li><li>ggiraph</li><li>k-means</li>
@@ -533,8 +531,8 @@
             <h3 class="project-title">Music Chat Recommender</h3>
             <p class="project-desc">
               Multi-turn LLM chatbot for personalized music recommendations.
-              Built with Gradio + <strong>Groq Llama&nbsp;3.3&nbsp;70B</strong>, integrating the
-              iTunes Search and YouTube Data APIs. Live demo deployed on Hugging Face Spaces.
+              Built with Gradio + <strong>Groq Llama&nbsp;3.3&nbsp;70B</strong>, integrating live
+              music search and the YouTube Data API. Live demo deployed on Hugging Face Spaces.
             </p>
             <ul class="tag-row">
               <li>Python</li><li>Gradio</li><li>Llama 3.3</li><li>Groq</li>
@@ -693,7 +691,7 @@
               <ul>
                 <li>First author and project lead of <strong>StreetWise</strong> (team with two undergraduate students), a two-tier vision-language system that gives blind and low-vision pedestrians proactive spoken hazard alerts from smart-glasses video.</li>
                 <li>Designed the architecture: a perception front-end writes object geometry and motion as text and a learned gate decides when to speak, so the 0.5B generator reads one frame plus perception text; in the ablation this input scores 2.91 vs 2.65 for nine raw frames.</li>
-                <li>Designed the training pipeline: LoRA SFT of a <strong>FastVLM-7B</strong> teacher, sequence-level distillation into <strong>FastVLM-0.5B</strong>, then <strong>Dr.&nbsp;GRPO</strong> with a programmatic five-term reward (hazard coverage, action, false-clear, brevity, grounding), designed with guidance from a low-vision rehabilitation specialist.</li>
+                <li>Designed the training pipeline: LoRA SFT of a <strong>FastVLM-7B</strong> teacher, sequence-level distillation into <strong>FastVLM-0.5B</strong>, then <strong>Dr.&nbsp;GRPO</strong> with a programmatic five-term reward (hazard coverage, action, false-clear, brevity, grounding); the reward was designed through statistical modeling under the guidance of a specialist at the Duke Eye Center.</li>
                 <li>Built <strong>StreetWise-20K</strong> by relabeling 20k clips from WAD, WRD and EgoBlind into structured alerts (hazard, clock direction, motion, scene, danger level) with a single frontier-VLM pipeline.</li>
                 <li>Built <strong>StreetWise-Bench</strong> (300 clips): a VLM-judge rubric over actionability, sufficiency, conciseness and honesty plus time-to-first-token latency; reproduced the WAD GPT-Score and VIABench protocols for external comparison.</li>
                 <li>Result: the 0.5B generator scores <strong>3.00</strong> vs <strong>3.29</strong> for GPT-5.6-terra and above every open-weight model evaluated up to 38B, at <strong>59&nbsp;ms</strong> TTFT on one H200 GPU; first among streaming systems on VIABench MPS.</li>
@@ -733,7 +731,7 @@
               <p class="t-org">Lakala Payment</p>
               <ul>
                 <li>Assisted in the development and maintenance of the company's internal data platform using <strong>Hadoop ecosystem</strong> tools.</li>
-                <li>Designed and developed the internal data platform's <strong>data quality monitoring system</strong>.</li>
+                <li>Designed and helped develop the internal data platform's <strong>data quality monitoring system</strong>.</li>
               </ul>
             </div>
           </li>
@@ -883,12 +881,12 @@
         <div class="honors reveal" style="margin-top: 1.5rem;">
           <h3 class="honors-title">Leadership &amp; Service</h3>
           <ul class="honors-list">
-            <li><span class="h-mark">·</span><span>Team Leader and Programmer · United Platform, Duke Kunshan University Innovation Incubator project (Nov 2021 – Nov 2023)<br /><span class="muted">Founded and led the AA-level incubator project, with annual funding of RMB 25,000, to build a platform for inter-university exchange; developed its WeChat Mini Program in JavaScript, CSS and HTML.</span></span></li>
+            <li><span class="h-mark">·</span><span>Team Leader · United Platform, Duke Kunshan University Innovation Incubator project (Nov 2021 – Nov 2023)<br /><span class="muted">Founded and led the AA-level incubator project, with annual funding of RMB 25,000, to build a platform for inter-university exchange; developed its WeChat Mini Program in JavaScript, CSS and HTML.</span></span></li>
             <li><span class="h-mark">·</span><span>Technical Intern · Beijing 2022 Olympic &amp; Paralympic Winter Games Organising Committee (Dec 2021 – Jan 2022)</span></li>
             <li><span class="h-mark">·</span><span>Volunteer · Duke China-U.S. Summit 2023 Committee (Jun 2023 – Jul 2023)</span></li>
-            <li><span class="h-mark">·</span><span>Orientation Leader · Kunshan Student Orientation Peers (KSOP) at Duke (Nov 2022 – May 2023)<br /><span class="muted">Led the program with an orientation team of 10: organized welcome events for new students, regular welcome dinners, information sessions and sharing sessions, and helped international students on exchange at Duke settle into campus life.</span></span></li>
+            <li><span class="h-mark">·</span><span>Orientation Leader · Kunshan Student Orientation Peers (KSOP) at Duke (Nov 2022 – May 2023)<br /><span class="muted">Led the program with an orientation team of 10: organized welcome events for new students, information sessions and sharing sessions, and helped international students on exchange at Duke settle into campus life.</span></span></li>
             <li><span class="h-mark">·</span><span>Committee Member · DKU 2024 Major Fair (Feb 2024 – Mar 2024)</span></li>
-            <li><span class="h-mark">·</span><span>Selected as Best Volunteer · 7th China Buyout Fund Annual Conference, Chinese Museum of Funds (Sep 2021 – Oct 2021)</span></li>
+            <li><span class="h-mark">·</span><span>Named Best Volunteer · 7th China Buyout Fund Annual Conference, Chinese Museum of Funds (Sep 2021 – Oct 2021)</span></li>
             <li><span class="h-mark">·</span><span>Member · Duke Kunshan University varsity soccer team (2021 – 2022)</span></li>
           </ul>
         </div>
