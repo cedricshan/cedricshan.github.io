@@ -357,6 +357,10 @@ body::before {
   font-style: normal;
   margin-left: .2em;
 }
+.title-sig {
+  font-family: "Zhi Mang Xing", "STXingkai", cursive;
+  font-size: 1.3em;
+}
 .title-name em {
   font-style: italic;
   background: linear-gradient(105deg, var(--accent) 0%, var(--gold) 55%, var(--plum) 100%);
